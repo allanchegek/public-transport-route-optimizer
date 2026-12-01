@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fares · Admin</title><link rel="stylesheet" href="style.css"></head><body><div class="admin"><aside class="side" id="side"></aside><main class="wrap" style="width:100%;max-width:none">
+<div class="ahead"><div><h1>Manage Fares</h1><span class="mut">Administrator · amounts in KES</span></div><button class="btn" id="save">Save all changes</button></div>
+<div class="msg ok" id="msg"></div>
+<div class="tw"><table><thead><tr><th>Route</th><th>Operator</th><th>Peak fare</th><th>Off-peak fare</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="mut">Need to change stops or times? <a href="admin-routes.html">Edit the route</a>.</p>
+</main></div>
+<script src="app.js"></script>
+<script>
+if(layout('admin','fares')){
+  const f=get('fares',[]);
+  $('#rows').innerHTML=get('routes',[]).map(r=>{const x=f.find(y=>y.route_id===r.id)||{peak:0,off:0};return `<tr data-r="${r.id}"><td>${esc(r.number)} – ${esc(r.name)}</td><td>${esc(r.operator)}</td><td><input type="number" min="0" step="0.01" value="${x.peak}" data-k="peak"></td><td><input type="number" min="0" step="0.01" value="${x.off}" data-k="off"></td></tr>`}).join('');
+  $('#save').onclick=()=>{
+    let all=get('fares',[]);
+    document.querySelectorAll('#rows tr').forEach(tr=>{
+      const rid=+tr.dataset.r,peak=+tr.querySelector('[data-k=peak]').value,off=+tr.querySelector('[data-k=off]').value;
+      all=all.some(x=>x.route_id===rid)?all.map(x=>x.route_id===rid?{...x,peak,off}:x):[...all,{id:nid(all),route_id:rid,peak,off}];
+    });
+    set('fares',all);$('#msg').textContent='Fares saved.';
+  };
+}
+</script></body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Searches · Route Optimizer</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="top" id="nav"></header>
+<main class="wrap"><div class="ahead"><h1>My Searches</h1><a class="btn" href="dashboard.html">+ New search</a></div>
+ <div class="tw"><table><thead><tr><th>Journey</th><th>Preference</th><th>When</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<script src="app.js"></script>
+<script>
+if(layout('commuter','mine')){
+  const s=session();
+  function draw(){
+    const mine=get('searches',[]).filter(x=>x.user_id===s.id).sort((a,b)=>b.at-a.at);
+    $('#rows').innerHTML=mine.map(x=>`<tr><td>${esc(x.origin)} → ${esc(x.destination)}</td><td>${PREF[x.pref]}</td><td>${fmt(x.at)}</td><td class="acts"><a class="btn sm" href="results.html?o=${encodeURIComponent(x.origin)}&d=${encodeURIComponent(x.destination)}&p=${x.pref}&save=1">Repeat</a><button class="btn sm del" data-id="${x.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="4" class="mut">No searches yet. <a href="dashboard.html">Plan a journey</a>.</td></tr>';
+  }
+  $('#rows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;set('searches',get('searches',[]).filter(x=>x.id!==+b.dataset.id));draw()});
+  draw();
+}
+</script></body></html>

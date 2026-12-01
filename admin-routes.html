@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Routes · Admin</title><link rel="stylesheet" href="style.css"></head><body><div class="admin"><aside class="side" id="side"></aside><main class="wrap" style="width:100%;max-width:none">
+<div class="ahead"><div><h1>Manage Routes</h1><span class="mut">Administrator</span></div><button class="btn" id="add">+ Add New Route</button></div>
+<div class="tw"><table><thead><tr><th>Route No</th><th>Route name</th><th>Operator</th><th>Stops (in order)</th><th>Time</th><th>Peak fare</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+<dialog id="dlg"><form id="f"><h2 id="dt">Add route</h2>
+ <div class="row"><div><label>Route number</label><input id="num" required></div><div><label>Travel time (min)</label><input id="time" type="number" min="1" required></div></div>
+ <label>Route name</label><input id="name" required><label>Operator</label><input id="op" required>
+ <label>Stops in order (comma-separated stage names)</label><input id="stops" list="sl" required placeholder="CBD, Ngong Road, Karen"><datalist id="sl"></datalist>
+ <div class="row"><div><label>Peak fare (KES)</label><input id="pk" type="number" min="0" required></div><div><label>Off-peak fare (KES)</label><input id="of" type="number" min="0" required></div></div>
+ <label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="act" style="width:auto" checked> Active</label>
+ <div class="msg err" id="msg"></div><div class="acts" style="margin-top:1rem"><button class="btn">Save</button><button type="button" class="btn sec" id="cancel">Cancel</button></div></form></dialog>
+</main></div>
+<script src="app.js"></script>
+<script>
+if(layout('admin','routes')){
+  let edit=null;
+  $('#sl').innerHTML=get('stages',[]).map(s=>`<option value="${esc(s.name)}">`).join('');
+  function draw(){
+    const f=get('fares',[]);
+    $('#rows').innerHTML=get('routes',[]).map(r=>{const fr=f.find(x=>x.route_id===r.id);return `<tr><td>${esc(r.number)}</td><td>${esc(r.name)}</td><td>${esc(r.operator)}</td><td>${r.stops.map(stageName).map(esc).join(' → ')}</td><td>${r.time} min</td><td>KES ${fr?fr.peak:'-'}</td><td><span class="pill ${r.active?'':'off'}">${r.active?'Active':'Inactive'}</span></td><td class="acts"><button class="btn sm sec" data-e="${r.id}">Edit</button><button class="btn sm del" data-d="${r.id}">Del</button></td></tr>`}).join('')||'<tr><td colspan="8" class="mut">No routes.</td></tr>';
+  }
+  function open(r){
+    edit=r?r.id:null;const fr=r&&get('fares',[]).find(x=>x.route_id===r.id);$('#msg').textContent='';
+    $('#dt').textContent=r?'Edit route':'Add route';
+    $('#num').value=r?r.number:'';$('#name').value=r?r.name:'';$('#op').value=r?r.operator:'';$('#time').value=r?r.time:'';
+    $('#stops').value=r?r.stops.map(stageName).join(', '):'';$('#pk').value=fr?fr.peak:'';$('#of').value=fr?fr.off:'';$('#act').checked=r?r.active:true;$('#dlg').showModal();
+  }
+  $('#add').onclick=()=>open(null);$('#cancel').onclick=()=>$('#dlg').close();
+  $('#rows').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.e)open(routeOf(+b.dataset.e));
+    if(b.dataset.d&&confirm('Delete this route, its fares and feedback?')){const id=+b.dataset.d;set('routes',get('routes',[]).filter(r=>r.id!==id));set('fares',get('fares',[]).filter(x=>x.route_id!==id));set('feedback',get('feedback',[]).filter(x=>x.route_id!==id));draw()}
+  });
+  $('#f').addEventListener('submit',e=>{
+    e.preventDefault();
+    const names=$('#stops').value.split(',').map(x=>x.trim()).filter(Boolean),ids=names.map(n=>(stageByName(n)||{}).id);
+    if(names.length<2||ids.includes(undefined)){$('#msg').textContent='Enter at least 2 stops, each matching an existing stage (add new ones under Stages).';return}
+    if(new Set(ids).size!==ids.length){$('#msg').textContent='A stage cannot appear twice on the same route.';return}
+    const routes=get('routes',[]),fares=get('fares',[]);
+    const r={id:edit||nid(routes),number:$('#num').value.trim(),name:$('#name').value.trim(),operator:$('#op').value.trim(),time:+$('#time').value,stops:ids,active:$('#act').checked};
+    const fr={id:0,route_id:r.id,peak:+$('#pk').value,off:+$('#of').value};
+    if(edit){set('routes',routes.map(x=>x.id===edit?r:x));const ex=fares.find(x=>x.route_id===edit);set('fares',ex?fares.map(x=>x.route_id===edit?{...ex,peak:fr.peak,off:fr.off}:x):[...fares,{...fr,id:nid(fares)}])}
+    else{set('routes',[...routes,r]);set('fares',[...fares,{...fr,id:nid(fares)}])}
+    $('#dlg').close();draw();
+  });
+  draw();
+}
+</script></body></html>
