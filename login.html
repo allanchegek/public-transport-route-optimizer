@@ -1,20 +1,38 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in · Route Optimizer</title><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Log in · Route Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
 <header class="top" id="nav"></header>
 <main class="wrap">
- <div style="text-align:center;margin-bottom:1.5rem"><h1>Welcome to the Public Transport Route Optimizer</h1><p class="mut">Log in or create an account to plan your journey</p></div>
+ <div style="text-align:center;margin-bottom:1.5rem">
+  <h1>Welcome to the Public Transport Route Optimizer</h1>
+  <p class="mut">Log in or create an account to plan your journey</p>
+</div>
  <div class="grid g2">
-  <form class="card" id="loginForm"><h2 style="text-align:center">LOG IN</h2>
-   <label for="loginEmail">Email</label><input id="loginEmail" type="email" placeholder="you@example.com" required>
-   <label for="loginPassword">Password</label><input id="loginPassword" type="password" required>
-   <button class="btn full">Log In</button><div class="msg" id="loginMessage"></div>
+  <form class="card" id="loginForm">
+    <h2 style="text-align:center">LOG IN</h2>
+   <label for="loginEmail">Email</label>
+   <input id="loginEmail" type="email" placeholder="you@example.com" required>
+   <label for="loginPassword">Password</label>
+   <input id="loginPassword" type="password" required>
+   <button class="btn full">Log In</button>
+   <div class="msg" id="loginMessage"></div>
    <p style="text-align:center">No account yet? <a href="#register" onclick="$('#regName').focus()">Register</a></p>
    </form>
-  <form class="card" id="register"><h2 style="text-align:center">REGISTER</h2>
+  <form class="card" id="register">
+    <h2 style="text-align:center">REGISTER</h2>
    <label for="regName">Full name</label><input id="regName" required>
    <label for="regEmail">Email</label><input id="regEmail" type="email" placeholder="you@example.com" required>
    <label for="regPhone">Phone (optional)</label><input id="regPhone" type="tel" placeholder="0712 345 678">
    <div class="row"><div><label for="regPw">Password</label><input id="regPw" type="password" minlength="6" required></div><div><label for="regPw2">Confirm password</label><input id="regPw2" type="password" required></div></div>
-   <button class="btn full">Create Account</button><div class="msg" id="regMessage"></div></form>
+   <button class="btn full">Create Account</button>
+   <div class="msg" id="regMessage"></div>
+  </form>
  </div>
 </main>
 <script src="app.js"></script>
@@ -40,4 +58,6 @@ $('#register').addEventListener('submit',e=>{
   set('users',[...users,u]);set('session',{id:u.id,name:u.full_name,role:'commuter'});
   location.href='dashboard.html';
 });
-</script></body></html>
+</script>
+</body>
+</html>

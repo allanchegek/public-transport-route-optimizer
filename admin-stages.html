@@ -1,9 +1,50 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stages · Admin</title><link rel="stylesheet" href="style.css"></head><body><div class="admin"><aside class="side" id="side"></aside><main class="wrap" style="width:100%;max-width:none">
-<div class="ahead"><div><h1>Manage Stages</h1><span class="mut">Administrator</span></div></div>
-<form class="card bar" id="f"><div><label>Stage name</label><input id="name" required></div><div><label>Area</label><input id="area" required></div><div><button class="btn" id="save">Add stage</button> <button type="button" class="btn sec" id="cancel" hidden>Cancel</button></div></form>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Stages · Admin</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="admin">
+      <aside class="side" id="side"></aside>
+      <main class="wrap" style="width:100%;max-width:none">
+<div class="ahead">
+  <div>
+    <h1>Manage Stages</h1>
+    <span class="mut">Administrator</span>
+  </div>
+</div>
+<form class="card bar" id="f">
+  <div>
+    <label>Stage name</label>
+    <input id="name" required>
+  </div>
+  <div>
+    <label>Area</label><input id="area" required>
+  </div>
+  <div>
+    <button class="btn" id="save">Add stage</button> 
+    <button type="button" class="btn sec" id="cancel" hidden>Cancel</button>
+  </div>
+</form>
 <div class="msg err" id="msg"></div>
-<div class="tw"><table><thead><tr><th>Stage</th><th>Area</th><th>Used on routes</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
-</main></div>
+<div class="tw">
+  <table>
+    <thead>
+      <tr>
+        <th>Stage</th>
+        <th>Area</th>
+        <th>Used on routes</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+</main>
+</div>
 <script src="app.js"></script>
 <script>
 if(layout('admin','stages')){
@@ -29,4 +70,6 @@ if(layout('admin','stages')){
   });
   draw();
 }
-</script></body></html>
+</script>
+</body>
+</html>

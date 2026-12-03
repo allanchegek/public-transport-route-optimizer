@@ -1,7 +1,18 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Results · Route Optimizer</title><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html>
+<html lang="en">
+  <head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Results · Route Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
 <header class="top" id="nav"></header>
-<main class="wrap"><p><a href="dashboard.html">← New search</a> · <a href="my-searches.html">My searches</a></p>
- <h1 id="title">Route results</h1><p class="mut" id="sub"></p><div id="out"></div></main>
+<main class="wrap">
+  <p><a href="dashboard.html">← New search</a> · <a href="my-searches.html">My searches</a></p>
+ <h1 id="title">Route results</h1>
+ <p class="mut" id="sub"></p>
+ <div id="out"></div>
+</main>
 <script src="app.js"></script>
 <script>
 if(layout('commuter','search')){
@@ -17,11 +28,13 @@ if(layout('commuter','search')){
     $('#sub').textContent=`Ranked by: ${PREF[pref]} · ${isPeak()?'Peak':'Off-peak'} fares`;
     const res=findRoutes(o.id,d.id,pref);
     $('#out').innerHTML=res.map((r,i)=>`<div class="opt ${i?'':'best'}">
-      <h3>${i?'Alternative '+i:'⭐ Recommended route'}</h3>
-      <div class="tot"><span>⏱ ${r.time} min</span><span>💵 KES ${r.fare}</span><span>🔁 ${r.transfers} transfer${r.transfers===1?'':'s'}</span></div>
+      <h3>${i?'Alternative '+i:' Recommended route'}</h3>
+      <div class="tot"><span> ${r.time} min</span><span> KES ${r.fare}</span><span> ${r.transfers} transfer${r.transfers===1?'':'s'}</span></div>
       ${r.legs.map((l,j)=>`${j?'<div class="xfer">Change stage at '+esc(stageName(l.from))+' (≈10 min wait)</div>':''}<div class="leg"><b>Route ${esc(l.route.number)}</b> · ${esc(l.route.operator)}<br>${esc(stageName(l.from))} → ${esc(stageName(l.to))} · ${l.time} min · KES ${l.fare}</div>`).join('')}
       <p style="margin:.8rem 0 0">${[...new Set(r.legs.map(l=>l.route.id))].map(id=>`<a class="btn sm sec" href="feedback.html?route=${id}">Rate route ${esc(routeOf(id).number)}</a>`).join(' ')}</p></div>`).join('')
       ||'<div class="card"><b>No route found</b> between these stages. Try different stages or <a href="dashboard.html">search again</a>.</div>';
   }
 }
-</script></body></html>
+</script>
+</body>
+</html>

@@ -1,10 +1,41 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard · Admin</title><link rel="stylesheet" href="style.css"></head><body><div class="admin"><aside class="side" id="side"></aside><main class="wrap" style="width:100%;max-width:none">
-<div class="ahead"><div><h1>Dashboard</h1><span class="mut">Administrator</span></div><a class="btn" href="admin-routes.html">+ Add New Route</a></div>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard · Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo.png">
+  </head>
+  <body>
+    <div class="admin">
+      <aside class="side" id="side"></aside>
+      <main class="wrap" style="width:100%;max-width:none">
+<div class="ahead">
+  <div>
+    <h1>Dashboard</h1>
+    <span class="mut">Administrator</span>
+  </div>
+  <a class="btn" href="admin-routes.html">+ Add New Route</a>
+</div>
 <div class="grid g3" id="stats"></div>
 <div class="grid g2" style="margin-top:1.25rem">
  <div class="card"><h3>Most searched destinations</h3><div id="top"></div></div>
- <div class="card"><h3>Quick links</h3><p><a href="admin-routes.html">Manage routes</a><br><a href="admin-stages.html">Manage stages</a><br><a href="admin-fares.html">Update fares</a><br><a href="admin-reports.html">View reports</a><br><a href="admin-feedback.html">Commuter feedback</a></p></div>
-</div></main></div>
+ <div class="card"><h3>Quick links</h3>
+  <p><a href="admin-routes.html">Manage routes</a>
+    <br>
+    <a href="admin-stages.html">Manage stages</a>
+    <br>
+    <a href="admin-fares.html">Update fares</a>
+    <br>
+    <a href="admin-reports.html">View reports</a>
+    <br>
+    <a href="admin-feedback.html">Commuter feedback</a>
+  </p>
+</div>
+</div>
+</main>
+</div>
 <script src="app.js"></script>
 <script>
 if(layout('admin','dash')){

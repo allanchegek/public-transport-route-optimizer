@@ -1,17 +1,38 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search · Route Optimizer</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="top" id="nav"></header>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Search · Route Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+<header class="top" id="nav">
+
+</header>
 <main class="wrap">
- <h1 id="hello">Hello, Commuter</h1><p class="mut">Where would you like to go today?</p>
+ <h1 id="hello">Hello, Commuter</h1>
+ <p class="mut">Where would you like to go today?</p>
  <div class="grid main2" style="margin-top:1rem">
-  <form class="card" action="results.html" method="get" id="f"><h2>PLAN YOUR JOURNEY</h2>
+  <form class="card" action="results.html" method="get" id="f">
+    <h2>PLAN YOUR JOURNEY</h2>
    <label for="o">Starting point</label><input id="o" name="o" list="stages" placeholder="Enter starting point or stage" required autocomplete="off">
    <label for="d">Destination</label><input id="d" name="d" list="stages" placeholder="Enter destination" required autocomplete="off">
    <datalist id="stages"></datalist>
    <label>Route preference</label>
-   <div class="radios"><label><input type="radio" name="p" value="fastest" checked> Fastest</label><label><input type="radio" name="p" value="cheapest"> Cheapest</label><label><input type="radio" name="p" value="transfers"> Fewest transfers</label></div>
+   <div class="radios">
+    <label><input type="radio" name="p" value="fastest" checked> Fastest</label>
+    <label><input type="radio" name="p" value="cheapest"> Cheapest</label>
+    <label><input type="radio" name="p" value="transfers"> Fewest transfers</label>
+  </div>
    <input type="hidden" name="save" value="1">
-   <button class="btn full">Search Route</button><div class="msg err" id="msg"></div></form>
-  <aside class="card"><h2>RECENT SEARCHES</h2><div id="recent"></div><a href="my-searches.html">View all searches →</a></aside>
+   <button class="btn full">Search Route</button>
+   <div class="msg err" id="msg">
+
+   </div>
+  </form>
+  <aside class="card"><h2>RECENT SEARCHES</h2>
+    <div id="recent"></div><a href="my-searches.html">View all searches →</a></aside>
  </div>
 </main>
 <script src="app.js"></script>
@@ -27,4 +48,6 @@ if(layout('commuter','search')){
     if(o.id===d.id){e.preventDefault();$('#msg').textContent='Starting point and destination must be different.'}
   });
 }
-</script></body></html>
+</script>
+</body>
+</html>
